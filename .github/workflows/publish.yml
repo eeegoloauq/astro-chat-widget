@@ -1,10 +1,6 @@
 # Publishes the package to npm on every `v*` tag that reaches GitHub.
-#
-# Auth: `id-token: write` enables npm trusted publishing (OIDC) once the
-# publisher is configured on npmjs.com — from then on no token is involved
-# and provenance is attached automatically. Until then, `npm publish` falls
-# back to the NPM_TOKEN repository secret (which must be a granular token
-# with "bypass 2FA", otherwise CI dies asking for an OTP).
+# Auth: OIDC trusted publishing via `id-token: write`, falling back to NPM_TOKEN
+# until the trusted publisher is configured on npmjs.com.
 name: publish
 
 on:
@@ -18,22 +14,8 @@ permissions:
 
 jobs:
   publish:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          registry-url: 'https://registry.npmjs.org'
-
-      # OIDC trusted publishing needs npm >= 11.5.1
-      - run: npm install -g npm@latest
-
-      - run: npm ci
-
-      - run: npm run check
-
-      - run: npm publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+    uses: eeegoloauq/.github/.github/workflows/npm-publish.yml@main
+    with:
+      check-command: npm run check
+    secrets:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
