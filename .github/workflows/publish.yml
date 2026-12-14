@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   publish:
-    uses: eeegoloauq/.github/.github/workflows/npm-publish.yml@main
+    uses: eeegoloauq/.github/.github/workflows/npm-publish.yml@5f3b2b0a692f0af36c85af7210407a866b68e0ee # main
     with:
       check-command: npm run check
     secrets:
